@@ -19,8 +19,7 @@ The algorithm follows a multi-step process to analyze a given URL or string:
 2.  **Tokenization**: Each segment is individually tokenized using a pre-trained LLM tokenizer (e.g., from the Gemma family).
 
 3.  **Dynamic Cutoff Calculation**: A static threshold for the token ratio is insufficient, as shorter strings naturally have a higher token-to-character ratio. To address this, a dynamic cutoff value is calculated for each segment based on its length. The formula is:
-
-    $$\text{cutoff} = \text{num\_const} + \frac{1.5}{\text{string\_length}}$$
+    `cutoff = num_const + 1.5 / string_length`
     Where `num_const` is a base constant that can be adjusted for strictness (e.g., `0.50` for strict mode, `0.37` for lenient mode). This ensures that shorter segments are held to a more lenient (higher) cutoff value.
 
 4.  **Heuristic Analysis**: The system applies a set of rules to determine if the string is random. A string is flagged as random if any of its segments meet one of the following criteria:
